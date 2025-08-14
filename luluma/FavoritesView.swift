@@ -7,40 +7,34 @@ struct FavoritesView: View {
 
     var body: some View {
         NavigationStack {
-            ZStack {
-                Color.clear.ignoresSafeArea()
+            ZStack { Color.clear.ignoresSafeArea() }
+                .overlay(content)
+        }
+    }
 
-                VStack(spacing: DS.Spacing.m) {
-                    HStack {
-                        Image(systemName: "heart.circle.fill")
-                            .foregroundStyle(AppColors.softPink)
-                        Text("Favorites (most loved)").sectionTitleStyle()
-                        Spacer()
-                    }
+    private var content: some View {
+        VStack(spacing: DS.Spacing.m) {
+            HeaderRow(iconSystemName: "heart.circle.fill", iconColor: AppColors.softPink, title: "Favorites (most loved)")
+                .padding(.horizontal, DS.Spacing.l)
+
+            if favorites.isEmpty {
+                emptyState
                     .padding(.horizontal, DS.Spacing.l)
-
-                    if favorites.isEmpty {
-                        emptyState
-                            .padding(.horizontal, DS.Spacing.l)
-                    } else {
-                        ScrollView {
-                            LazyVStack(spacing: DS.Spacing.m) {
-                                ForEach(favorites) { story in
-                                    NavigationLink(destination: ReadStoryView(seedStory: story)) {
-                                        StoryRow(story: story)
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                                .padding(.horizontal, DS.Spacing.l)
-                                .padding(.vertical, DS.Spacing.xs)
-                            }
+            } else {
+                ScrollView {
+                    LazyVStack(spacing: DS.Spacing.m) {
+                        ForEach(favorites) { story in
+                            NavigationLink(destination: ReadStoryView(seedStory: story)) { StoryRow(story: story) }
+                                .buttonStyle(.plain)
                         }
+                        .padding(.horizontal, DS.Spacing.l)
+                        .padding(.vertical, DS.Spacing.xs)
                     }
                 }
-                .padding(.top, DS.Spacing.l)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
         }
+        .padding(.top, DS.Spacing.l)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 
     private var emptyState: some View {
@@ -61,6 +55,4 @@ struct FavoritesView: View {
     }
 }
 
-#Preview {
-    FavoritesView().environmentObject(AppState())
-} 
+#Preview { FavoritesView().environmentObject(AppState()) } 

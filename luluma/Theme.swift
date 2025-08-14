@@ -57,7 +57,7 @@ struct SectionTitle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .font(.system(size: 20, weight: .bold, design: .rounded))
-            .foregroundStyle(Color.primary)
+        .foregroundStyle(Color.primary)
     }
 }
 
@@ -140,4 +140,78 @@ struct PrimaryActionButton: View {
         }
         .buttonStyle(LargeRoundedButtonStyle())
     }
+}
+
+// Shared components
+struct HeaderRow: View {
+    let iconSystemName: String
+    let iconColor: Color
+    let title: String
+    var trailing: AnyView? = nil
+
+    var body: some View {
+        HStack {
+            Image(systemName: iconSystemName)
+                .foregroundStyle(iconColor)
+            Text(title)
+                .sectionTitleStyle()
+            Spacer()
+            if let trailing { trailing }
+        }
+    }
+}
+
+struct SearchField: View {
+    @Binding var text: String
+    var placeholder: String = "Search stories"
+
+    var body: some View {
+        HStack(spacing: DS.Spacing.s) {
+            Image(systemName: "magnifyingglass").foregroundStyle(Color.secondary)
+            TextField(placeholder, text: $text)
+                .textFieldStyle(.plain)
+                .font(.system(size: 18, weight: .medium, design: .rounded))
+                .foregroundColor(Color.primary)
+        }
+        .padding(.horizontal, DS.Spacing.m)
+        .padding(.vertical, DS.Spacing.s)
+        .background(RoundedRectangle(cornerRadius: DS.Radius.m, style: .continuous).fill(Color.primary.opacity(0.06)))
+        .overlay(RoundedRectangle(cornerRadius: DS.Radius.m, style: .continuous).strokeBorder(Color.primary.opacity(0.10)))
+    }
+}
+
+struct StoryRow: View {
+    @EnvironmentObject private var state: AppState
+    let story: Story
+
+    var body: some View {
+        HStack(spacing: DS.Spacing.m) {
+            RoundedRectangle(cornerRadius: DS.Radius.m, style: .continuous)
+                .fill(story.gradient)
+                .frame(width: 64, height: 64)
+                .overlay(Image(systemName: story.iconName).foregroundStyle(AppColors.textOnLight.opacity(0.9)))
+                .cardShadow()
+
+            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                Text(story.title)
+                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    .foregroundStyle(Color.primary)
+                Text(story.subtitle)
+                    .font(.system(size: 13, weight: .regular, design: .rounded))
+                    .foregroundStyle(Color.secondary)
+            }
+            Spacer()
+            Button(action: { state.toggleFavorite(story) }) {
+                Image(systemName: state.isFavorite(story) ? "heart.fill" : "heart")
+                    .foregroundStyle(AppColors.softPink)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(DS.Spacing.m)
+        .softCardBackground(cornerRadius: DS.Radius.m)
+    }
+}
+
+extension String {
+    var isBlank: Bool { trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 } 

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var state: AppState
+    @EnvironmentObject private var auth: AppwriteAuthManager
     @State private var sleepMinutes: Double = 20
 
     var body: some View {
@@ -17,6 +18,21 @@ struct SettingsView: View {
                         TimerRow(minutes: $sleepMinutes)
                     }
                     .padding(.horizontal, DS.Spacing.l)
+
+                    Button {
+                        Task { await auth.signOut() }
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "rectangle.portrait.and.arrow.right")
+                            Text("Sign out")
+                        }
+                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .padding()
+                        .frame(maxWidth: .infinity)
+                        .background(RoundedRectangle(cornerRadius: DS.Radius.m, style: .continuous).fill(Color.primary.opacity(0.08)))
+                    }
+                    .padding(.horizontal, DS.Spacing.l)
+                    .padding(.top, DS.Spacing.s)
                 }
                 .padding(.top, DS.Spacing.l)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

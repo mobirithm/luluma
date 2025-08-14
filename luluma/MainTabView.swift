@@ -13,13 +13,13 @@ struct MainTabView: View {
             FavoritesView()
                 .tabItem {
                     Image(systemName: "heart.fill")
-                    Text("Favorites ❤️")
+                    Text("Favorites")
                 }
 
             SettingsView()
                 .tabItem {
                     Image(systemName: "gearshape.fill")
-                    Text("Settings & Calm")
+                    Text("Settings")
                 }
         }
         .tint(AppColors.skyBlue)
