@@ -9,9 +9,17 @@ import SwiftUI
 
 @main
 struct lulumaApp: App {
+    @StateObject private var appState = AppState()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ZStack {
+                (appState.useNightMode ? AppColors.nightIndigo : AppColors.cream)
+                    .ignoresSafeArea()
+                MainTabView()
+                    .environmentObject(appState)
+            }
+            .preferredColorScheme(appState.useNightMode ? .dark : .light)
         }
     }
 }
